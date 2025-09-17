@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TutorMis - Trung tâm kết nối gia sư</title>
+    <meta name="description" content="Kết nối học sinh với gia sư chất lượng cao. Đặt lịch học dễ dàng, thanh toán an toàn.">
+    <meta name="keywords" content="gia sư, dạy kèm, học tập, giáo dục, TutorMis">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+    
+    <style>
+        /* Modern Hero Enhancements */
+        .hero-image {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+            padding: 20px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fbbf24;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .hero-map-container {
+            width: 100%;
+            height: 350px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+        }
+        
+        .hero-map-container:hover {
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        #hero-map {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .map-header {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            padding: 15px 20px;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Enhanced Feature Cards */
+        .feature-card {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15);
+            border-color: #6366f1;
+        }
+        
+        /* Subject Cards Modern Style */
+        .subject-card {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .subject-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(139, 92, 246, 0.05));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .subject-card:hover::after {
+            opacity: 1;
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.15);
+            border-color: #6366f1;
+        }
+        
+        /* Step Cards */
+        .step {
+            position: relative;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.1);
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 16px rgba(99, 102, 241, 0.3);
+        }
+        
+        /* Modern Leaflet Styles */
+        .leaflet-popup-content-wrapper {
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border: none;
+        }
+        
+        .tutor-popup {
+            text-align: center;
+            padding: 15px;
+            min-width: 220px;
+        }
+        
+        .tutor-popup h4 {
+            margin: 0 0 8px 0;
+            color: #374151;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .tutor-popup .subject {
+            color: #6366f1;
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 8px;
+            background: rgba(99, 102, 241, 0.1);
+            padding: 4px 8px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+        
+        .tutor-popup .rating {
+            color: #f59e0b;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .tutor-popup .price {
+            color: #059669;
+            font-weight: 600;
+            font-size: 14px;
+            background: rgba(5, 150, 105, 0.1);
+            padding: 4px 8px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+        
+        .custom-marker {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(99, 102, 241, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content {
+                flex-direction: column-reverse;
+            }
+            
+            .hero-map-container {
+                height: 280px;
+                margin-top: 20px;
+            }
+            
+            .hero-text {
+                text-align: center;
+            }
+            
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <a href="index.html" class="brand-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>TutorMis</span>
+                    </a>
+                </div>
+                
+                <div class="nav-menu" id="nav-menu">
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link active">Trang chủ</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="pages/find-tutors.html" class="nav-link">Tìm gia sư</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="pages/become-tutor.html" class="nav-link">Trở thành gia sư</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="pages/about.html" class="nav-link">Về chúng tôi</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="pages/contact.html" class="nav-link">Liên hệ</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-buttons">
+                    <div class="auth-buttons" id="auth-buttons">
+                        <a href="pages/login.html" class="btn btn-outline">Đăng nhập</a>
+                        <a href="pages/register.html" class="btn btn-primary">Đăng ký</a>
+                    </div>
+                    
+                    <div class="user-menu hidden" id="user-menu">
+                        <div class="dropdown">
+                            <button class="dropdown-toggle" id="user-dropdown">
+                                <img src="assets/images/default-avatar.png" alt="Avatar" class="user-avatar" id="user-avatar">
+                                <span class="user-name" id="user-name">User</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="dropdown-menu">
+                                <a href="pages/profile.html" class="dropdown-item">
+                                    <i class="fas fa-user"></i> Hồ sơ
+                                </a>
+                                <a href="pages/dashboard.html" class="dropdown-item">
+                                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                                </a>
+                                <a href="pages/bookings.html" class="dropdown-item">
+                                    <i class="fas fa-calendar"></i> Lịch học
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a href="#" class="dropdown-item" id="logout-btn">
+                                    <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1 class="hero-title">
+                            Tìm kiếm <span class="highlight">gia sư</span> 
+                            chất lượng cao
+                        </h1>
+                        <p class="hero-description">
+                            Kết nối với hàng ngàn gia sư uy tín, giàu kinh nghiệm. 
+                            Đặt lịch học dễ dàng, thanh toán an toàn.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="pages/find-tutors.html" class="btn btn-primary btn-lg">
+                                <i class="fas fa-search"></i>
+                                Tìm gia sư ngay
+                            </a>
+                            <a href="pages/become-tutor.html" class="btn btn-white btn-lg">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                Trở thành gia sư
+                            </a>
+                        </div>
+                        
+                        <!-- Hero Stats -->
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">5,000+</span>
+                                <span class="stat-label">Gia sư uy tín</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">20,000+</span>
+                                <span class="stat-label">Học sinh tin tưởng</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">98%</span>
+                                <span class="stat-label">Hài lòng</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="hero-map-container">
+                            <div class="map-header">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Gia sư gần bạn
+                            </div>
+                            <div id="hero-map"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Tại sao chọn TutorMis?</h2>
+                    <p class="section-description">
+                        Chúng tôi cung cấp nền tảng kết nối gia sư hiện đại và tiện lợi nhất
+                    </p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h3 class="feature-title">Gia sư được xác thực</h3>
+                        <p class="feature-description">
+                            Tất cả gia sư đều được kiểm duyệt kỹ lưỡng về trình độ học vấn và kinh nghiệm giảng dạy.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3 class="feature-title">Đặt lịch linh hoạt</h3>
+                        <p class="feature-description">
+                            Đặt lịch học theo thời gian phù hợp, có thể học online hoặc trực tiếp tại nhà.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="feature-title">Thanh toán an toàn</h3>
+                        <p class="feature-description">
+                            Hệ thống thanh toán được bảo mật cao với nhiều phương thức: VNPay, MoMo, chuyển khoản.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3 class="feature-title">Đánh giá minh bạch</h3>
+                        <p class="feature-description">
+                            Hệ thống đánh giá và phản hồi từ học sinh giúp bạn chọn được gia sư phù hợp nhất.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Subjects -->
+        <section class="popular-subjects">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Môn học phổ biến</h2>
+                    <p class="section-description">
+                        Tìm gia sư cho các môn học được yêu thích nhất
+                    </p>
+                </div>
+                
+                <div class="subjects-grid" id="subjects-grid">
+                    <!-- Subjects will be loaded dynamically -->
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h3 class="subject-name">Toán học</h3>
+                        <p class="subject-stats">1,234 gia sư</p>
+                        <p class="subject-rate">Từ 150,000đ/giờ</p>
+                    </div>
+                    
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h3 class="subject-name">Hóa học</h3>
+                        <p class="subject-stats">856 gia sư</p>
+                        <p class="subject-rate">Từ 180,000đ/giờ</p>
+                    </div>
+                    
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <h3 class="subject-name">Vật lý</h3>
+                        <p class="subject-stats">743 gia sư</p>
+                        <p class="subject-rate">Từ 170,000đ/giờ</p>
+                    </div>
+                    
+                    <div class="subject-card">
+                        <div class="subject-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3 class="subject-name">Tiếng Anh</h3>
+                        <p class="subject-stats">1,456 gia sư</p>
+                        <p class="subject-rate">Từ 200,000đ/giờ</p>
+                    </div>
+                </div>
+                
+                <div class="section-footer">
+                    <a href="pages/find-tutors.html" class="btn btn-outline">
+                        Xem tất cả môn học
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section class="how-it-works">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Cách thức hoạt động</h2>
+                    <p class="section-description">
+                        Đơn giản chỉ với 4 bước để bắt đầu học tập
+                    </p>
+                </div>
+                
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3 class="step-title">Tìm kiếm gia sư</h3>
+                            <p class="step-description">
+                                Tìm kiếm gia sư theo môn học, địa điểm và mức giá phù hợp
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3 class="step-title">Đặt lịch học</h3>
+                            <p class="step-description">
+                                Chọn thời gian học phù hợp và đặt lịch với gia sư
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3 class="step-title">Thanh toán</h3>
+                            <p class="step-description">
+                                Thanh toán an toàn qua các cổng thanh toán uy tín
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3 class="step-title">Bắt đầu học</h3>
+                            <p class="step-description">
+                                Tham gia buổi học và đánh giá chất lượng giảng dạy
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Phản hồi từ học sinh</h2>
+                    <p class="section-description">
+                        Những câu chuyện thành công thực tế từ cộng đồng TutorMis
+                    </p>
+                </div>
+                
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">
+                                "Tôi đã tìm được gia sư Toán tuyệt vời qua TutorMis. Điểm số của con tôi đã cải thiện rõ rệt chỉ sau 2 tháng học."
+                            </p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="assets/images/avatar-1.jpg" alt="Nguyễn Thị Lan" onerror="this.src='assets/images/default-avatar.svg'">
+                            </div>
+                            <div class="author-info">
+                                <h4 class="author-name">Nguyễn Thị Lan</h4>
+                                <p class="author-role">Phụ huynh học sinh</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">
+                                "Làm gia sư trên TutorMis giúp tôi có thêm thu nhập ổn định. Nền tảng rất dễ sử dụng và hỗ trợ nhiệt tình."
+                            </p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="assets/images/avatar-2.jpg" alt="Trần Minh Đức" onerror="this.src='assets/images/default-avatar.svg'">
+                            </div>
+                            <div class="author-info">
+                                <h4 class="author-name">Trần Minh Đức</h4>
+                                <p class="author-role">Gia sư Vật lý</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">
+                                "Interface rất thân thiện, dễ tìm kiếm gia sư phù hợp. Tôi đã học được rất nhiều từ cô gia sư Tiếng Anh."
+                            </p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="assets/images/avatar-3.jpg" alt="Lê Thị Mai" onerror="this.src='assets/images/default-avatar.svg'">
+                            </div>
+                            <div class="author-info">
+                                <h4 class="author-name">Lê Thị Mai</h4>
+                                <p class="author-role">Học sinh lớp 12</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta">
+            <div class="container">
+                <div class="cta-content">
+                    <h2 class="cta-title">Sẵn sàng bắt đầu học tập?</h2>
+                    <p class="cta-description">
+                        Tham gia cùng hàng nghìn học sinh đã tin tưởng TutorMis
+                    </p>
+                    <div class="cta-buttons">
+                        <a href="pages/register.html" class="btn btn-primary btn-lg">
+                            Đăng ký miễn phí
+                        </a>
+                        <a href="pages/find-tutors.html" class="btn btn-white btn-lg">
+                            Tìm gia sư ngay
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <a href="index.html" class="brand-logo">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>TutorMis</span>
+                        </a>
+                        <p class="footer-description">
+                            Nền tảng kết nối gia sư hàng đầu Việt Nam. 
+                            Giúp học sinh tìm được gia sư chất lượng cao.
+                        </p>
+                        <div class="social-links">
+                            <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Dành cho học sinh</h3>
+                    <ul class="footer-links">
+                        <li><a href="pages/find-tutors.html">Tìm gia sư</a></li>
+                        <li><a href="pages/subjects.html">Môn học</a></li>
+                        <li><a href="pages/how-it-works.html">Cách thức hoạt động</a></li>
+                        <li><a href="pages/pricing.html">Bảng giá</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Dành cho gia sư</h3>
+                    <ul class="footer-links">
+                        <li><a href="pages/become-tutor.html">Trở thành gia sư</a></li>
+                        <li><a href="pages/tutor-resources.html">Tài nguyên</a></li>
+                        <li><a href="pages/tutor-support.html">Hỗ trợ</a></li>
+                        <li><a href="pages/success-stories.html">Câu chuyện thành công</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Hỗ trợ</h3>
+                    <ul class="footer-links">
+                        <li><a href="pages/help.html">Trung tâm trợ giúp</a></li>
+                        <li><a href="pages/contact.html">Liên hệ</a></li>
+                        <li><a href="pages/privacy.html">Chính sách bảo mật</a></li>
+                        <li><a href="pages/terms.html">Điều khoản sử dụng</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2025 TutorMis. All rights reserved.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="pages/privacy.html">Privacy Policy</a>
+                    <a href="pages/terms.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner hidden" id="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+
+    <!-- JavaScript -->
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/navbar.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <script>
+        // Initialize map when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize the map
+            const map = L.map('hero-map').setView([16.047079, 108.206230], 12); // Da Nang coordinates
+
+            // Add OpenStreetMap tiles
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+
+            // Sample tutor data for Da Nang area
+            const tutors = [
+                { lat: 16.047079, lng: 108.206230, name: "Nguyễn Văn An", subject: "Toán học", rating: "⭐ 4.8", price: "180,000đ/h" },
+                { lat: 16.054407, lng: 108.202167, name: "Trần Thị Bình", subject: "Tiếng Anh", rating: "⭐ 4.9", price: "200,000đ/h" },
+                { lat: 16.043943, lng: 108.220357, name: "Lê Minh Cường", subject: "Vật lý", rating: "⭐ 4.7", price: "170,000đ/h" },
+                { lat: 16.040535, lng: 108.218137, name: "Phạm Thị Dung", subject: "Hóa học", rating: "⭐ 4.6", price: "175,000đ/h" },
+                { lat: 16.061063, lng: 108.210092, name: "Hoàng Văn Em", subject: "Sinh học", rating: "⭐ 4.8", price: "165,000đ/h" },
+                { lat: 16.050135, lng: 108.195456, name: "Võ Thị Phượng", subject: "Văn học", rating: "⭐ 4.9", price: "160,000đ/h" },
+                { lat: 16.037201, lng: 108.212408, name: "Đỗ Minh Giang", subject: "Lịch sử", rating: "⭐ 4.5", price: "150,000đ/h" },
+                { lat: 16.052847, lng: 108.224538, name: "Ngô Thị Hoa", subject: "Địa lý", rating: "⭐ 4.7", price: "155,000đ/h" }
+            ];
+
+            // Add markers for each tutor
+            tutors.forEach((tutor, index) => {
+                // Create custom marker
+                const customIcon = L.divIcon({
+                    html: `<div class="custom-marker">${index + 1}</div>`,
+                    className: 'custom-marker-container',
+                    iconSize: [30, 30],
+                    iconAnchor: [15, 15]
+                });
+
+                const marker = L.marker([tutor.lat, tutor.lng], { icon: customIcon }).addTo(map);
+                
+                // Create popup content
+                const popupContent = `
+                    <div class="tutor-popup">
+                        <h4>${tutor.name}</h4>
+                        <div class="subject">${tutor.subject}</div>
+                        <div class="rating">${tutor.rating}</div>
+                        <div class="price">${tutor.price}</div>
+                    </div>
+                `;
+                
+                marker.bindPopup(popupContent);
+            });
+
+            // Add click event to show all tutors when map is clicked
+            map.on('click', function(e) {
+                // You can add functionality here to show more tutors or navigate to find-tutors page
+                console.log('Map clicked at:', e.latlng);
+            });
+        });
+    </script>
+</body>
+</html>

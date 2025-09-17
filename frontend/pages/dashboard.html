@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - TutorMis</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .welcome-message {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .user-info {
+            opacity: 0.9;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .dashboard-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: #667eea;
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+        
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .card-content {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        .quick-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            padding: 0.75rem 1.5rem;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+        
+        .action-btn:hover {
+            background: #5a67d8;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <a href="../index.html" class="brand-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>TutorMis</span>
+                    </a>
+                </div>
+                
+                <div class="nav-menu" id="nav-menu">
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="../index.html" class="nav-link">Trang chủ</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="find-tutors.html" class="nav-link">Tìm gia sư</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-buttons">
+                    <div class="auth-buttons hidden" id="auth-buttons">
+                        <a href="login.html" class="btn btn-outline">Đăng nhập</a>
+                        <a href="register.html" class="btn btn-primary">Đăng ký</a>
+                    </div>
+                    
+                    <div class="user-menu" id="user-menu">
+                        <div class="dropdown">
+                            <button class="dropdown-toggle" id="user-dropdown">
+                                <img src="../assets/images/default-avatar.svg" alt="Avatar" class="user-avatar" id="user-avatar">
+                                <span class="user-name" id="user-name">User</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="dropdown-menu">
+                                <a href="profile.html" class="dropdown-item">
+                                    <i class="fas fa-user"></i> Hồ sơ
+                                </a>
+                                <a href="dashboard.html" class="dropdown-item">
+                                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a href="#" class="dropdown-item" id="logout-btn">
+                                    <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="dashboard-container">
+            <!-- Welcome Header -->
+            <div class="dashboard-header">
+                <div class="welcome-message">Xin chào, <span id="welcome-user-name">Người dùng</span>!</div>
+                <div class="user-info">Chào mừng bạn đến với bảng điều khiển TutorMis</div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-bookings">0</div>
+                    <div class="stat-label">Tổng số buổi học</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="active-tutors">0</div>
+                    <div class="stat-label">Gia sư hoạt động</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="completed-sessions">0</div>
+                    <div class="stat-label">Buổi học hoàn thành</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="pending-reviews">0</div>
+                    <div class="stat-label">Đánh giá chờ xử lý</div>
+                </div>
+            </div>
+
+            <!-- Dashboard Cards -->
+            <div class="dashboard-grid">
+                <!-- My Bookings -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="card-title">Lịch học của tôi</div>
+                    </div>
+                    <div class="card-content">
+                        <p>Quản lý và theo dõi các buổi học đã đặt.</p>
+                        <div class="quick-actions">
+                            <a href="bookings.html" class="action-btn">Xem lịch học</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Find Tutors -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="card-title">Tìm gia sư</div>
+                    </div>
+                    <div class="card-content">
+                        <p>Tìm kiếm gia sư phù hợp với nhu cầu học tập của bạn.</p>
+                        <div class="quick-actions">
+                            <a href="find-tutors.html" class="action-btn">Tìm gia sư</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Profile -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="card-title">Hồ sơ cá nhân</div>
+                    </div>
+                    <div class="card-content">
+                        <p>Cập nhật thông tin cá nhân và thiết lập tài khoản.</p>
+                        <div class="quick-actions">
+                            <a href="profile.html" class="action-btn">Chỉnh sửa hồ sơ</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reviews -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="card-title">Đánh giá</div>
+                    </div>
+                    <div class="card-content">
+                        <p>Xem và quản lý các đánh giá từ học sinh và gia sư.</p>
+                        <div class="quick-actions">
+                            <a href="reviews.html" class="action-btn">Xem đánh giá</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner hidden" id="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- JavaScript -->
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/ui.js"></script>
+    <script>
+        // Dashboard page functionality
+        class DashboardPage {
+            constructor() {
+                this.init();
+            }
+
+            async init() {
+                // Check authentication
+                if (!Auth.getIsAuthenticated()) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                // Setup authentication listener
+                Auth.addAuthListener((authData) => {
+                    if (authData.isAuthenticated) {
+                        this.updateUserInfo(authData.user);
+                    } else {
+                        window.location.href = 'login.html';
+                    }
+                });
+
+                // Load user info
+                const user = Auth.getCurrentUser();
+                if (user) {
+                    this.updateUserInfo(user);
+                }
+
+                // Load dashboard data
+                await this.loadDashboardData();
+            }
+
+            updateUserInfo(user) {
+                const welcomeUserName = document.getElementById('welcome-user-name');
+                if (welcomeUserName) {
+                    welcomeUserName.textContent = user.fullName || user.email;
+                }
+            }
+
+            async loadDashboardData() {
+                try {
+                    // Load statistics (mock data for now)
+                    this.updateStatistics({
+                        totalBookings: 12,
+                        activeTutors: 45,
+                        completedSessions: 8,
+                        pendingReviews: 3
+                    });
+                } catch (error) {
+                    console.error('Error loading dashboard data:', error);
+                    UI.showToast('Có lỗi khi tải dữ liệu dashboard', 'error');
+                }
+            }
+
+            updateStatistics(stats) {
+                const elements = {
+                    'total-bookings': stats.totalBookings,
+                    'active-tutors': stats.activeTutors,
+                    'completed-sessions': stats.completedSessions,
+                    'pending-reviews': stats.pendingReviews
+                };
+
+                Object.entries(elements).forEach(([id, value]) => {
+                    const element = document.getElementById(id);
+                    if (element) {
+                        element.textContent = value;
+                    }
+                });
+            }
+        }
+
+        // Initialize dashboard when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new DashboardPage();
+        });
+    </script>
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>

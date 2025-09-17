@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký - TutorMis</title>
+    <meta name="description" content="Đăng ký tài khoản TutorMis để kết nối với gia sư chất lượng cao">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/register.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header - Hidden on register page -->
+    <header class="header" style="display: none;">
+        <div class="container">
+            <nav class="nav">
+                <a href="../index.html" class="nav-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>TutorMis</span>
+                </a>
+                
+                <div class="nav-menu">
+                    <a href="../index.html" class="nav-link">Trang chủ</a>
+                    <a href="find-tutors.html" class="nav-link">Tìm gia sư</a>
+                    <a href="#" class="nav-link">Về chúng tôi</a>
+                    <a href="#" class="nav-link">Liên hệ</a>
+                </div>
+                
+                <div class="nav-auth">
+                    <a href="login.html" class="nav-link">Đăng nhập</a>
+                    <a href="register.html" class="btn btn-primary active">Đăng ký</a>
+                </div>
+                
+                <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main" style="margin-top: 0;">
+        <div class="register-container">
+            <div class="register-wrapper">
+                <!-- Left Side - Illustration -->
+                <div class="register-illustration">
+                    <div class="illustration-content">
+                        <div class="illustration-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h2>Tham gia cùng chúng tôi!</h2>
+                        <p>Tạo tài khoản để bắt đầu hành trình học tập với những gia sư xuất sắc nhất.</p>
+                        <div class="illustration-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">1000+</div>
+                                <div class="stat-label">Gia sư chất lượng</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">5000+</div>
+                                <div class="stat-label">Học sinh tin tưởng</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">95%</div>
+                                <div class="stat-label">Hài lòng</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Register Form -->
+                <div class="register-form-section">
+                    <div class="register-form-container">
+                        <div class="register-header">
+                            <h1>Đăng ký tài khoản</h1>
+                            <p>Điền thông tin bên dưới để tạo tài khoản mới</p>
+                        </div>
+
+                        <form class="register-form" id="registerForm">
+                            <!-- Personal Information -->
+                            <div class="form-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-user"></i>
+                                    Thông tin cá nhân
+                                </h3>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="fullName">Họ và tên *</label>
+                                        <div class="input-wrapper">
+                                            <i class="fas fa-user"></i>
+                                            <input 
+                                                type="text" 
+                                                id="fullName" 
+                                                name="fullName" 
+                                                placeholder="Nhập họ và tên đầy đủ"
+                                                required
+                                            >
+                                        </div>
+                                        <div class="error-message" id="fullNameError"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="email">Email *</label>
+                                        <div class="input-wrapper">
+                                            <i class="fas fa-envelope"></i>
+                                            <input 
+                                                type="email" 
+                                                id="email" 
+                                                name="email" 
+                                                placeholder="example@email.com"
+                                                required
+                                            >
+                                        </div>
+                                        <div class="error-message" id="emailError"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group half-width">
+                                        <label for="phone">Số điện thoại *</label>
+                                        <div class="input-wrapper">
+                                            <i class="fas fa-phone"></i>
+                                            <input 
+                                                type="tel" 
+                                                id="phone" 
+                                                name="phone" 
+                                                placeholder="0123456789"
+                                                required
+                                            >
+                                        </div>
+                                        <div class="error-message" id="phoneError"></div>
+                                    </div>
+                                    
+                                    <div class="form-group half-width">
+                                        <label for="dateOfBirth">Ngày sinh</label>
+                                        <div class="input-wrapper">
+                                            <i class="fas fa-calendar"></i>
+                                            <input 
+                                                type="text" 
+                                                id="dateOfBirth" 
+                                                name="dateOfBirth" 
+                                                placeholder="dd-mm-yyyy"
+                                                pattern="^([0-2][0-9]|3[01])-(0[1-9]|1[0-2])-[0-9]{4}$"
+                                                maxlength="10"
+                                            >
+                                        </div>
+                                        <div class="error-message" id="dateOfBirthError"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group half-width">
+                                        <label for="gender">Giới tính</label>
+                                        <div class="select-wrapper">
+                                            <i class="fas fa-venus-mars"></i>
+                                            <select id="gender" name="gender">
+                                                <option value="">Chọn giới tính</option>
+                                                <option value="male">Nam</option>
+                                                <option value="female">Nữ</option>
+                                                <option value="other">Khác</option>
+                                            </select>
+                                        </div>
+                                        <div class="error-message" id="genderError"></div>
+                                    </div>
+                                    
+                                    <div class="form-group half-width">
+                                        <label for="role">Vai trò *</label>
+                                        <div class="select-wrapper">
+                                            <i class="fas fa-user-tag"></i>
+                                            <select id="role" name="role" required>
+                                                <option value="">Chọn vai trò</option>
+                                                <option value="student">Học sinh</option>
+                                                <option value="parent">Phụ huynh</option>
+                                                <option value="tutor">Gia sư</option>
+                                            </select>
+                                        </div>
+                                        <div class="error-message" id="roleError"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Account Security -->
+                            <div class="form-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-shield-alt"></i>
+                                    Bảo mật tài khoản
+                                </h3>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="password">Mật khẩu *</label>
+                                        <div class="input-wrapper">
+                                            <i class="fas fa-lock"></i>
+                                            <input 
+                                                type="password" 
+                                                id="password" 
+                                                name="password" 
+                                                placeholder="Nhập mật khẩu"
+                                                required
+                                            >
+                                            <button type="button" class="password-toggle" data-target="password">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                        <div class="password-strength" id="passwordStrength"></div>
+                                        <div class="error-message" id="passwordError"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="confirmPassword">Xác nhận mật khẩu *</label>
+                                        <div class="input-wrapper">
+                                            <i class="fas fa-lock"></i>
+                                            <input 
+                                                type="password" 
+                                                id="confirmPassword" 
+                                                name="confirmPassword" 
+                                                placeholder="Nhập lại mật khẩu"
+                                                required
+                                            >
+                                            <button type="button" class="password-toggle" data-target="confirmPassword">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                        <div class="error-message" id="confirmPasswordError"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Terms and Conditions -->
+                            <div class="form-section">
+                                <div class="form-group">
+                                    <label class="checkbox-wrapper">
+                                        <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                                        <span class="checkmark"></span>
+                                        Tôi đồng ý với 
+                                        <a href="#" class="link">Điều khoản dịch vụ</a> 
+                                        và 
+                                        <a href="#" class="link">Chính sách bảo mật</a>
+                                    </label>
+                                    <div class="error-message" id="agreeTermsError"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="checkbox-wrapper">
+                                        <input type="checkbox" id="agreeNewsletter" name="agreeNewsletter">
+                                        <span class="checkmark"></span>
+                                        Tôi muốn nhận thông tin về các khóa học và ưu đãi mới
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-register" id="registerBtn">
+                                <span class="btn-text">Tạo tài khoản</span>
+                                <i class="fas fa-spinner fa-spin btn-loading hidden"></i>
+                            </button>
+
+                            <div class="divider">
+                                <span>Hoặc đăng ký với</span>
+                            </div>
+
+                            <div class="social-register">
+                                <button type="button" class="btn btn-social btn-google">
+                                    <i class="fab fa-google"></i>
+                                    Google
+                                </button>
+                                <button type="button" class="btn btn-social btn-facebook">
+                                    <i class="fab fa-facebook-f"></i>
+                                    Facebook
+                                </button>
+                            </div>
+
+                            <div class="register-footer">
+                                <p>Đã có tài khoản? <a href="login.html">Đăng nhập ngay</a></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner hidden" id="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/ui.js"></script>
+    <script src="../assets/js/validation.js"></script>
+
+    <script>
+        // Register Page JavaScript
+        class RegisterPage {
+            constructor() {
+                this.form = document.getElementById('registerForm');
+                this.registerBtn = document.getElementById('registerBtn');
+                this.passwordInput = document.getElementById('password');
+                this.confirmPasswordInput = document.getElementById('confirmPassword');
+                this.passwordStrengthDiv = document.getElementById('passwordStrength');
+                
+                this.validator = new FormValidator();
+                this.isSubmitting = false;
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.setupValidation();
+                this.setupPasswordToggle();
+            }
+
+            setupEventListeners() {
+                // Form submission
+                this.form.addEventListener('submit', (e) => this.handleSubmit(e));
+                
+                // Input validation on blur
+                const inputs = this.form.querySelectorAll('input, select');
+                inputs.forEach(input => {
+                    input.addEventListener('blur', () => this.validateField(input));
+                    input.addEventListener('input', () => this.clearError(input.name + 'Error'));
+                });
+                
+                // Date input formatting
+                const dateInput = document.getElementById('dateOfBirth');
+                dateInput.addEventListener('input', (e) => this.formatDateInput(e));
+                dateInput.addEventListener('blur', (e) => this.validateDateInput(e));
+                
+                // Password strength checker
+                this.passwordInput.addEventListener('input', () => this.checkPasswordStrength());
+                
+                // Social register buttons
+                document.querySelector('.btn-google').addEventListener('click', () => this.handleSocialRegister('google'));
+                document.querySelector('.btn-facebook').addEventListener('click', () => this.handleSocialRegister('facebook'));
+            }
+
+            setupValidation() {
+                // Validation rules for the register form
+                this.validationRules = {
+                    fullName: [
+                        { type: 'required', message: 'Vui lòng nhập họ và tên' },
+                        { type: 'minLength', value: 2, message: 'Họ và tên phải có ít nhất 2 ký tự' },
+                        { type: 'maxLength', value: 100, message: 'Họ và tên không được quá 100 ký tự' }
+                    ],
+                    email: [
+                        { type: 'required', message: 'Vui lòng nhập email' },
+                        { type: 'email', message: 'Email không đúng định dạng' }
+                    ],
+                    phone: [
+                        { type: 'required', message: 'Vui lòng nhập số điện thoại' },
+                        { type: 'phone', message: 'Số điện thoại không đúng định dạng' }
+                    ],
+                    dateOfBirth: [
+                        { type: 'optional', message: 'Ngày sinh là tùy chọn' }
+                    ],
+                    gender: [
+                        { type: 'optional', message: 'Giới tính là tùy chọn' }
+                    ],
+                    role: [
+                        { type: 'required', message: 'Vui lòng chọn vai trò' }
+                    ],
+                    password: [
+                        { type: 'required', message: 'Vui lòng nhập mật khẩu' },
+                        { type: 'minLength', value: 6, message: 'Mật khẩu phải có ít nhất 6 ký tự' }
+                    ],
+                    confirmPassword: [
+                        { type: 'required', message: 'Vui lòng xác nhận mật khẩu' }
+                    ],
+                    agreeTerms: [
+                        { type: 'required', message: 'Vui lòng đồng ý với điều khoản dịch vụ' }
+                    ]
+                };
+            }
+
+            formatDateInput(e) {
+                let value = e.target.value.replace(/\D/g, ''); // Remove non-digits
+                
+                if (value.length >= 2) {
+                    value = value.substring(0, 2) + '-' + value.substring(2);
+                }
+                if (value.length >= 5) {
+                    value = value.substring(0, 5) + '-' + value.substring(5, 9);
+                }
+                
+                e.target.value = value;
+            }
+
+            validateDateInput(e) {
+                const value = e.target.value;
+                const errorElement = document.getElementById('dateOfBirthError');
+                
+                if (value && value.trim() !== '') {
+                    const parts = value.split('-');
+                    if (parts.length === 3) {
+                        const day = parseInt(parts[0], 10);
+                        const month = parseInt(parts[1], 10);
+                        const year = parseInt(parts[2], 10);
+                        
+                        if (isNaN(day) || isNaN(month) || isNaN(year)) {
+                            errorElement.textContent = 'Ngày sinh không đúng định dạng';
+                            errorElement.style.display = 'block';
+                            return false;
+                        }
+                        
+                        if (day < 1 || day > 31 || month < 1 || month > 12 || year < 1900 || year > new Date().getFullYear()) {
+                            errorElement.textContent = 'Ngày sinh không hợp lệ';
+                            errorElement.style.display = 'block';
+                            return false;
+                        }
+                        
+                        // Check if date exists
+                        const date = new Date(year, month - 1, day);
+                        if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+                            errorElement.textContent = 'Ngày sinh không tồn tại';
+                            errorElement.style.display = 'block';
+                            return false;
+                        }
+                    } else {
+                        errorElement.textContent = 'Định dạng ngày: dd-mm-yyyy';
+                        errorElement.style.display = 'block';
+                        return false;
+                    }
+                }
+                
+                errorElement.style.display = 'none';
+                return true;
+            }
+
+            formatDateForAPI(dateString) {
+                if (!dateString || dateString === '' || dateString.trim() === '') {
+                    return null;
+                }
+                
+                try {
+                    // Convert dd-mm-yyyy to yyyy-mm-dd format for API
+                    const parts = dateString.split('-');
+                    if (parts.length === 3) {
+                        const day = parseInt(parts[0], 10);
+                        const month = parseInt(parts[1], 10);
+                        const year = parseInt(parts[2], 10);
+                        
+                        // Validate date parts
+                        if (day > 0 && day <= 31 && month > 0 && month <= 12 && year > 1900 && year <= new Date().getFullYear()) {
+                            const isoDate = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+                            const date = new Date(isoDate);
+                            
+                            // Check if date is valid and matches input
+                            if (!isNaN(date.getTime()) && 
+                                date.getFullYear() === year && 
+                                date.getMonth() === month - 1 && 
+                                date.getDate() === day) {
+                                return date.toISOString();
+                            }
+                        }
+                    }
+                } catch (error) {
+                    console.warn('Date parsing error:', error);
+                }
+                
+                return null;
+            }
+
+            setupPasswordToggle() {
+                const toggleButtons = document.querySelectorAll('.password-toggle');
+                toggleButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const targetId = button.getAttribute('data-target');
+                        const targetInput = document.getElementById(targetId);
+                        const icon = button.querySelector('i');
+                        
+                        if (targetInput.type === 'password') {
+                            targetInput.type = 'text';
+                            icon.classList.remove('fa-eye');
+                            icon.classList.add('fa-eye-slash');
+                        } else {
+                            targetInput.type = 'password';
+                            icon.classList.remove('fa-eye-slash');
+                            icon.classList.add('fa-eye');
+                        }
+                    });
+                });
+            }
+
+            checkPasswordStrength() {
+                const password = this.passwordInput.value;
+                const strengthDiv = this.passwordStrengthDiv;
+                
+                if (!password) {
+                    strengthDiv.innerHTML = '';
+                    return;
+                }
+                
+                let strength = 0;
+                let strengthText = '';
+                let strengthClass = '';
+                
+                // Length check
+                if (password.length >= 8) strength++;
+                if (password.length >= 12) strength++;
+                
+                // Character checks
+                if (/[a-z]/.test(password)) strength++;
+                if (/[A-Z]/.test(password)) strength++;
+                if (/[0-9]/.test(password)) strength++;
+                if (/[^A-Za-z0-9]/.test(password)) strength++;
+                
+                if (strength <= 2) {
+                    strengthText = 'Yếu';
+                    strengthClass = 'weak';
+                } else if (strength <= 4) {
+                    strengthText = 'Trung bình';
+                    strengthClass = 'medium';
+                } else {
+                    strengthText = 'Mạnh';
+                    strengthClass = 'strong';
+                }
+                
+                strengthDiv.innerHTML = `
+                    <div class="strength-indicator ${strengthClass}">
+                        <div class="strength-bar">
+                            <div class="strength-fill" style="width: ${(strength / 6) * 100}%"></div>
+                        </div>
+                        <span class="strength-text">Độ mạnh: ${strengthText}</span>
+                    </div>
+                `;
+            }
+
+            async handleSubmit(e) {
+                e.preventDefault();
+                
+                if (this.isSubmitting) return;
+                
+                // Validate form
+                if (!this.validateForm()) return;
+                
+                this.isSubmitting = true;
+                this.setLoadingState(true);
+                
+                try {
+                    const formData = new FormData(this.form);
+                    const dateOfBirth = formData.get('dateOfBirth');
+                    
+                    // Validate date before processing
+                    if (dateOfBirth && dateOfBirth.trim() !== '') {
+                        const dateInput = document.getElementById('dateOfBirth');
+                        if (!this.validateDateInput({ target: dateInput })) {
+                            UI.showToast('Vui lòng kiểm tra lại ngày sinh', 'error');
+                            return;
+                        }
+                    }
+                    
+                    const userData = {
+                        fullName: formData.get('fullName'),
+                        email: formData.get('email'),
+                        phone: formData.get('phone'),
+                        dateOfBirth: this.formatDateForAPI(dateOfBirth),
+                        gender: formData.get('gender'),
+                        role: formData.get('role'),
+                        password: formData.get('password'),
+                        agreeNewsletter: formData.get('agreeNewsletter') === 'on'
+                    };
+                    
+                    // Remove undefined values
+                    Object.keys(userData).forEach(key => {
+                        if (userData[key] === undefined || userData[key] === '') {
+                            delete userData[key];
+                        }
+                    });
+                    
+                    // Call register API
+                    const result = await Auth.register(userData);
+                    
+                    if (result) {
+                        UI.showToast('Đăng ký thành công! Vui lòng kiểm tra email để xác thực tài khoản.', 'success');
+                        
+                        // Redirect to login after 2 seconds
+                        setTimeout(() => {
+                            window.location.href = 'login.html';
+                        }, 2000);
+                    }
+                } catch (error) {
+                    console.error('Register error:', error);
+                    UI.showToast(error.message || 'Đăng ký thất bại. Vui lòng thử lại!', 'error');
+                } finally {
+                    this.isSubmitting = false;
+                    this.setLoadingState(false);
+                }
+            }
+
+            validateForm() {
+                let isValid = true;
+                const inputs = this.form.querySelectorAll('input[required], select[required]');
+                
+                inputs.forEach(input => {
+                    // Skip optional fields
+                    if (input.name === 'dateOfBirth' || input.name === 'gender') {
+                        // Only validate if field has value
+                        if (input.name === 'dateOfBirth' && input.value.trim() !== '') {
+                            if (!this.validateDateInput({ target: input })) {
+                                isValid = false;
+                            }
+                        }
+                        return;
+                    }
+                    
+                    if (!this.validateField(input)) {
+                        isValid = false;
+                    }
+                });
+                
+                return isValid;
+            }
+
+            validateField(input) {
+                const fieldName = input.name;
+                const value = input.value;
+                const rules = this.validationRules[fieldName];
+                
+                if (!rules) return true;
+                
+                // Special validation for confirmPassword
+                if (fieldName === 'confirmPassword') {
+                    const passwordValue = this.passwordInput.value;
+                    if (value !== passwordValue) {
+                        this.showFieldError(fieldName + 'Error', ['Mật khẩu xác nhận không khớp']);
+                        return false;
+                    }
+                }
+                
+                // Special validation for agreeTerms checkbox
+                if (fieldName === 'agreeTerms') {
+                    if (!input.checked) {
+                        this.showFieldError(fieldName + 'Error', ['Vui lòng đồng ý với điều khoản dịch vụ']);
+                        return false;
+                    }
+                }
+                
+                const result = this.validator.validateField(value, rules);
+                this.showFieldError(fieldName + 'Error', result.errors);
+                return result.isValid;
+            }
+
+            showFieldError(errorId, errors) {
+                const errorElement = document.getElementById(errorId);
+                if (errorElement) {
+                    if (errors.length > 0) {
+                        errorElement.textContent = errors[0];
+                        errorElement.style.display = 'block';
+                    } else {
+                        errorElement.style.display = 'none';
+                    }
+                }
+            }
+
+            clearError(errorId) {
+                const errorElement = document.getElementById(errorId);
+                if (errorElement) {
+                    errorElement.style.display = 'none';
+                }
+            }
+
+            setLoadingState(loading) {
+                const btnText = this.registerBtn.querySelector('.btn-text');
+                const btnLoading = this.registerBtn.querySelector('.btn-loading');
+                
+                if (loading) {
+                    btnText.style.display = 'none';
+                    btnLoading.classList.remove('hidden');
+                    this.registerBtn.disabled = true;
+                } else {
+                    btnText.style.display = 'inline';
+                    btnLoading.classList.add('hidden');
+                    this.registerBtn.disabled = false;
+                }
+            }
+
+            handleSocialRegister(provider) {
+                // Redirect to OAuth endpoint (same as login, OAuth will handle new user creation)
+                const baseUrl = CONFIG.API.BASE_URL;
+                window.location.href = `${baseUrl}/auth/${provider}`;
+            }
+        }
+
+        // Initialize register page when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            const registerPage = new RegisterPage();
+            registerPage.init();
+        });
+    </script>
+</body>
+</html>

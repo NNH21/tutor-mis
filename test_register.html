@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Registration</title>
+</head>
+<body>
+    <h1>Test Registration</h1>
+    <button onclick="testRegister()">Test Register API</button>
+    <div id="result"></div>
+
+    <script>
+        async function testRegister() {
+            try {
+                const testData = {
+                    fullName: "Test User",
+                    email: "test@example.com",
+                    phone: "0123456789",
+                    password: "123456",
+                    role: "student"
+                };
+
+                console.log('Sending request to:', 'http://localhost:5001/api/auth/register');
+                console.log('Test data:', testData);
+
+                const response = await fetch('http://localhost:5001/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(testData)
+                });
+
+                console.log('Response status:', response.status);
+                
+                const result = await response.json();
+                console.log('Response data:', result);
+
+                document.getElementById('result').innerHTML = `
+                    <h3>Response:</h3>
+                    <pre>${JSON.stringify(result, null, 2)}</pre>
+                `;
+
+                if (result.success) {
+                    alert('Registration successful!');
+                } else {
+                    alert('Registration failed: ' + result.message);
+                }
+
+            } catch (error) {
+                console.error('Test error:', error);
+                document.getElementById('result').innerHTML = `
+                    <h3>Error:</h3>
+                    <p style="color: red;">${error.message}</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

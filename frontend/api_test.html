@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Connection Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; }
+        .result { margin: 10px 0; padding: 10px; background: #f5f5f5; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>API Connection Test</h1>
+    
+    <div class="test-section">
+        <h3>Test 1: Health Check</h3>
+        <button onclick="testHealth()">Test Health API</button>
+        <div id="healthResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 2: Register API</h3>
+        <button onclick="testRegister()">Test Register API</button>
+        <button onclick="testUniqueRegister()">Test with Guaranteed Unique Data</button>
+        <div id="registerResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 3: Network Connectivity</h3>
+        <button onclick="testNetwork()">Test Network</button>
+        <div id="networkResult" class="result"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5001/api';
+
+        async function testHealth() {
+            const resultDiv = document.getElementById('healthResult');
+            try {
+                console.log('Testing health endpoint...');
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `
+                    <strong>✅ Health Check Success</strong><br>
+                    Status: ${response.status}<br>
+                    Data: ${JSON.stringify(data, null, 2)}
+                `;
+            } catch (error) {
+                console.error('Health check error:', error);
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `
+                    <strong>❌ Health Check Failed</strong><br>
+                    Error: ${error.message}<br>
+                    Stack: ${error.stack}
+                `;
+            }
+        }
+
+        async function testRegister() {
+            const resultDiv = document.getElementById('registerResult');
+            try {
+                console.log('Testing register endpoint...');
+                
+                // Generate unique data to avoid duplicates
+                const timestamp = Date.now();
+                const randomPhone = '091' + Math.floor(Math.random() * 10000000).toString().padStart(7, '0');
+                
+                const testData = {
+                    fullName: `Test User ${timestamp}`,
+                    email: `test${timestamp}@example.com`,
+                    phone: randomPhone,
+                    password: "123456",
+                    role: "student"
+                };
+
+                console.log('Sending data:', testData);
+                
+                const response = await fetch(`${API_BASE}/auth/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(testData)
+                });
+
+                const data = await response.json();
+                console.log('Response data:', data);
+                
+                if (response.ok) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        <strong>✅ Register Success</strong><br>
+                        Status: ${response.status}<br>
+                        Message: ${data.message}<br>
+                        User ID: ${data.data?.user?.id || 'N/A'}<br>
+                        Email: ${data.data?.user?.email || 'N/A'}
+                    `;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `
+                        <strong>❌ Register Failed</strong><br>
+                        Status: ${response.status}<br>
+                        Message: ${data.message || 'Unknown error'}<br>
+                        Errors: ${JSON.stringify(data.errors || [], null, 2)}
+                    `;
+                }
+            } catch (error) {
+                console.error('Register error:', error);
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `
+                    <strong>❌ Register Failed</strong><br>
+                    Error: ${error.message}<br>
+                    Type: ${error.name}<br>
+                    Stack: ${error.stack}
+                `;
+            }
+        }
+
+        async function testNetwork() {
+            const resultDiv = document.getElementById('networkResult');
+            try {
+                console.log('Testing network connectivity...');
+                
+                // Test if we can reach the server at all
+                const controller = new AbortController();
+                const timeout = setTimeout(() => controller.abort(), 5000);
+                
+                const response = await fetch('http://localhost:5001/', {
+                    signal: controller.signal
+                });
+                
+                clearTimeout(timeout);
+                
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `
+                    <strong>✅ Network Connection OK</strong><br>
+                    Server Response: ${response.status}<br>
+                    Can reach localhost:5001
+                `;
+            } catch (error) {
+                console.error('Network error:', error);
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `
+                    <strong>❌ Network Connection Failed</strong><br>
+                    Error: ${error.message}<br>
+                    Details: ${error.name}<br>
+                    This suggests the backend server is not running or not accessible
+                `;
+            }
+        }
+
+        // Auto-run tests when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Page loaded, auto-testing network...');
+            testNetwork();
+        });
+
+        // Additional test function for unique registration
+        async function testUniqueRegister() {
+            const resultDiv = document.getElementById('registerResult');
+            try {
+                console.log('Testing register with guaranteed unique data...');
+                
+                // Generate completely unique data
+                const uniqueId = Math.random().toString(36).substring(2, 15);
+                const timestamp = Date.now();
+                
+                const testData = {
+                    fullName: `User${uniqueId}`,
+                    email: `user${uniqueId}@test${timestamp}.com`,
+                    phone: `0${Math.floor(Math.random() * 900000000) + 100000000}`, // 10-digit phone
+                    password: "123456",
+                    role: "student"
+                };
+
+                console.log('Sending unique data:', testData);
+                
+                const response = await fetch(`${API_BASE}/auth/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(testData)
+                });
+
+                const data = await response.json();
+                console.log('Response data:', data);
+                
+                if (response.ok) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        <strong>✅ Register Success (Unique Data)</strong><br>
+                        Status: ${response.status}<br>
+                        Message: ${data.message}<br>
+                        User: ${testData.fullName} (${testData.email})<br>
+                        Phone: ${testData.phone}<br>
+                        User ID: ${data.data?.user?.id || 'N/A'}
+                    `;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `
+                        <strong>❌ Register Failed (Unique Data)</strong><br>
+                        Status: ${response.status}<br>
+                        Message: ${data.message || 'Unknown error'}<br>
+                        Errors: ${JSON.stringify(data.errors || [], null, 2)}<br>
+                        Test Data: ${JSON.stringify(testData, null, 2)}
+                    `;
+                }
+            } catch (error) {
+                console.error('Unique register error:', error);
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `
+                    <strong>❌ Register Failed (Network Error)</strong><br>
+                    Error: ${error.message}<br>
+                    Type: ${error.name}
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
