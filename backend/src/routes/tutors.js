@@ -329,10 +329,8 @@ router.get('/popular', async (req, res) => {
 router.get('/:id', optionalAuth, async (req, res) => {
   try {
     const tutor = await Tutor.findById(req.params.id)
-      .populate('user', 'fullName email avatar isOnline lastActive')
-      .populate('subjects.subject', 'name icon color')
-      .populate('reviews', 'rating comment student createdAt', null, 
-        { sort: { createdAt: -1 }, limit: 10 });
+      .populate('user', 'fullName email avatar isOnline lastActive gender createdAt')
+      .populate('subjects.subject', 'name icon color');
 
     if (!tutor || !tutor.isActive) {
       return res.status(404).json({
@@ -348,12 +346,43 @@ router.get('/:id', optionalAuth, async (req, res) => {
       isFavorited = user.favorites.includes(tutor._id);
     }
 
+    // Calculate rating breakdown for display
+    const ratingBreakdown = tutor.rating?.breakdown || { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+    
+    // Format response data
+    const responseData = {
+      _id: tutor._id,
+      fullName: tutor.user.fullName,
+      avatar: tutor.user.avatar,
+      email: tutor.user.email,
+      gender: tutor.user.gender,
+      isOnline: tutor.user.isOnline,
+      lastActive: tutor.user.lastActive,
+      createdAt: tutor.user.createdAt,
+      title: tutor.title,
+      bio: tutor.bio,
+      subjects: tutor.subjects,
+      experience: tutor.experienceYears,
+      experienceYears: tutor.experienceYears,
+      hourlyRate: tutor.hourlyRate,
+      location: tutor.location,
+      education: tutor.education,
+      teachingMethods: tutor.teachingMethods,
+      availability: tutor.availability,
+      averageRating: tutor.rating?.average || 0,
+      totalReviews: tutor.rating?.count || 0,
+      ratingBreakdown: ratingBreakdown,
+      completedSessions: tutor.stats?.completedBookings || 0,
+      responseTime: tutor.stats?.responseTime || 0,
+      isVerified: tutor.user.isVerified || tutor.isVerified,
+      isFavorited: isFavorited,
+      status: tutor.status,
+      isActive: tutor.isActive
+    };
+
     res.json({
       success: true,
-      data: {
-        ...tutor.toObject(),
-        isFavorited
-      }
+      data: responseData
     });
 
   } catch (error) {
@@ -361,6 +390,72 @@ router.get('/:id', optionalAuth, async (req, res) => {
     res.status(500).json({
       success: false,
       message: 'Lỗi server khi lấy thông tin gia sư'
+    });
+  }
+});
+
+// @desc    Get tutor reviews
+// @route   GET /api/tutors/:id/reviews
+// @access  Public
+router.get('/:id/reviews', [
+  query('page').optional().isInt({ min: 1 }).withMessage('Page must be a positive integer'),
+  query('limit').optional().isInt({ min: 1, max: 50 }).withMessage('Limit must be between 1 and 50'),
+  query('rating').optional().isInt({ min: 1, max: 5 }).withMessage('Rating must be between 1 and 5')
+], handleValidationErrors, async (req, res) => {
+  try {
+    const {
+      page = 1,
+      limit = 10,
+      rating
+    } = req.query;
+
+    const tutor = await Tutor.findById(req.params.id);
+    if (!tutor || !tutor.isActive) {
+      return res.status(404).json({
+        success: false,
+        message: 'Không tìm thấy gia sư'
+      });
+    }
+
+    // Build query conditions
+    const conditions = { tutor: req.params.id };
+    if (rating) {
+      conditions.rating = parseInt(rating);
+    }
+
+    // Get reviews with pagination
+    const skip = (parseInt(page) - 1) * parseInt(limit);
+    
+    const reviews = await Review.find(conditions)
+      .populate('user', 'fullName avatar')
+      .populate('subject', 'name')
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(parseInt(limit));
+
+    const total = await Review.countDocuments(conditions);
+    const totalPages = Math.ceil(total / parseInt(limit));
+
+    res.json({
+      success: true,
+      data: {
+        reviews,
+        pagination: {
+          page: parseInt(page),
+          limit: parseInt(limit),
+          total,
+          totalPages,
+          hasNextPage: parseInt(page) < totalPages,
+          hasPrevPage: parseInt(page) > 1
+        }
+      }
+    });
+
+  } catch (error) {
+    console.error('Get tutor reviews error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Lỗi server khi lấy đánh giá'
     });
   }
 });

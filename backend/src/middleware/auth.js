@@ -87,12 +87,69 @@ const authorize = (...roles) => {
     if (!roles.includes(req.user.role)) {
       return res.status(403).json({
         success: false,
-        message: `Access denied. Role '${req.user.role}' is not authorized to access this resource.`
+        message: `Access denied. Role '${req.user.role}' is not authorized to access this resource. Required roles: ${roles.join(', ')}`
       });
     }
 
     next();
   };
+};
+
+// Middleware to check if user is admin
+const requireAdmin = (req, res, next) => {
+  if (!req.user) {
+    return res.status(401).json({
+      success: false,
+      message: 'Access denied. Please login first.'
+    });
+  }
+
+  if (req.user.role !== 'admin') {
+    return res.status(403).json({
+      success: false,
+      message: 'Access denied. Admin privileges required.'
+    });
+  }
+
+  next();
+};
+
+// Middleware to check if user is tutor
+const requireTutor = (req, res, next) => {
+  if (!req.user) {
+    return res.status(401).json({
+      success: false,
+      message: 'Access denied. Please login first.'
+    });
+  }
+
+  if (req.user.role !== 'tutor') {
+    return res.status(403).json({
+      success: false,
+      message: 'Access denied. Tutor privileges required.'
+    });
+  }
+
+  next();
+};
+
+// Middleware to check if user is tutor or admin
+const requireTutorOrAdmin = (req, res, next) => {
+  if (!req.user) {
+    return res.status(401).json({
+      success: false,
+      message: 'Access denied. Please login first.'
+    });
+  }
+
+  if (!['tutor', 'admin'].includes(req.user.role)) {
+    return res.status(403).json({
+      success: false,
+      message: 'Access denied. Tutor or Admin privileges required.'
+    });
+  }
+
+  next();
 };
 
 // Middleware to check if user owns resource or is admin
@@ -166,6 +223,9 @@ module.exports = {
   generateToken,
   protect,
   authorize,
+  requireAdmin,
+  requireTutor,
+  requireTutorOrAdmin,
   authorizeOwnerOrAdmin,
   optionalAuth,
   requireVerification

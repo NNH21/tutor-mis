@@ -15,11 +15,15 @@ const app = express();
 app.use(helmet());
 app.use(compression());
 
-// Rate limiting
+// Rate limiting - more permissive in development
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // limit each IP to 100 requests per windowMs
-  message: 'Too many requests from this IP, please try again later.'
+  max: process.env.NODE_ENV === 'production' ? 100 : 1000, // 1000 requests in dev, 100 in prod
+  message: 'Too many requests from this IP, please try again later.',
+  skip: (req, res) => {
+    // Skip rate limiting for health checks in development
+    return process.env.NODE_ENV !== 'production' && req.path === '/api/health';
+  }
 });
 app.use('/api', limiter);
 
@@ -79,7 +83,7 @@ const authRoutes = require('./src/routes/auth');
 const tutorRoutes = require('./src/routes/tutors');
 // const bookingRoutes = require('./src/routes/bookings');
 // const reviewRoutes = require('./src/routes/reviews');
-// const adminRoutes = require('./src/routes/admin');
+const adminRoutes = require('./src/routes/admin');
 
 // API routes
 app.use('/api/auth', authRoutes);
@@ -87,7 +91,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/tutors', tutorRoutes);
 // app.use('/api/bookings', bookingRoutes);
 // app.use('/api/reviews', reviewRoutes);
-// app.use('/api/admin', adminRoutes);
+app.use('/api/admin', adminRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

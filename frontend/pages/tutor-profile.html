@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Gia sư - TutorMis</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/tutor-profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <a href="../index.html" class="brand-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>TutorMis</span>
+                    </a>
+                </div>
+                
+                <div class="nav-menu" id="nav-menu">
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="../index.html" class="nav-link">Trang chủ</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="find-tutors.html" class="nav-link">Tìm gia sư</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="become-tutor.html" class="nav-link">Trở thành gia sư</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="about.html" class="nav-link">Về chúng tôi</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="contact.html" class="nav-link">Liên hệ</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-buttons">
+                    <div class="auth-buttons" id="auth-buttons">
+                        <a href="login.html" class="btn btn-outline">Đăng nhập</a>
+                        <a href="register.html" class="btn btn-primary">Đăng ký</a>
+                    </div>
+                    
+                    <div class="user-menu hidden" id="user-menu">
+                        <div class="dropdown">
+                            <button class="dropdown-toggle" id="user-dropdown">
+                                <img src="../assets/images/default-avatar.svg" alt="Avatar" class="user-avatar" id="user-avatar">
+                                <span class="user-name" id="user-name">User</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="dropdown-menu">
+                                <a href="profile.html" class="dropdown-item">
+                                    <i class="fas fa-user"></i> Hồ sơ
+                                </a>
+                                <a href="dashboard.html" class="dropdown-item">
+                                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                                </a>
+                                <a href="bookings.html" class="dropdown-item">
+                                    <i class="fas fa-calendar"></i> Lịch học
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a href="#" class="dropdown-item" id="logout-btn">
+                                    <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Loading State -->
+        <div class="loading-state" id="loading-state">
+            <div class="loading-content">
+                <div class="loading-spinner">
+                    <i class="fas fa-graduation-cap fa-spin"></i>
+                </div>
+                <h3>Đang tải thông tin gia sư...</h3>
+                <p>Vui lòng chờ trong giây lát</p>
+            </div>
+        </div>
+
+        <!-- Profile Content -->
+        <div class="profile-content" id="profile-content" style="display: none;">
+            <!-- Back Navigation -->
+            <div class="back-navigation">
+                <div class="container">
+                    <a href="find-tutors.html" class="back-link">
+                        <i class="fas fa-arrow-left"></i>
+                        Quay lại danh sách gia sư
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tutor Header -->
+            <section class="tutor-header">
+                <div class="container">
+                    <div class="header-content">
+                        <div class="tutor-basic-info">
+                            <div class="tutor-avatar-large">
+                                <img id="tutor-avatar" src="../assets/images/default-avatar.png" alt="Gia sư" onerror="this.src='../assets/images/default-avatar.png'">
+                                <div class="status-indicator" id="status-indicator">
+                                    <span class="status-dot"></span>
+                                    <span class="status-text">Đang hoạt động</span>
+                                </div>
+                            </div>
+                            <div class="tutor-info">
+                                <h1 class="tutor-name" id="tutor-name">
+                                    <span>Tên gia sư</span>
+                                    <i class="fas fa-check-circle verified-badge" id="verified-badge" style="display: none;" title="Đã xác thực"></i>
+                                </h1>
+                                <div class="tutor-title" id="tutor-title">Chức danh</div>
+                                <div class="tutor-rating-large">
+                                    <div class="rating-stars" id="rating-stars">
+                                        <i class="far fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span class="rating-text" id="rating-text">Chưa có đánh giá</span>
+                                </div>
+                                <div class="tutor-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-number" id="completed-sessions">0</span>
+                                        <span class="stat-label">Buổi đã dạy</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-number" id="response-time">-</span>
+                                        <span class="stat-label">Thời gian phản hồi</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-number" id="experience-years">0</span>
+                                        <span class="stat-label">Năm kinh nghiệm</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tutor-actions">
+                            <div class="price-info">
+                                <div class="price-amount" id="hourly-rate">0 VNĐ</div>
+                                <div class="price-unit">/ giờ</div>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-outline favorite-btn" id="favorite-btn" onclick="toggleFavorite()">
+                                    <i class="far fa-heart"></i>
+                                    Yêu thích
+                                </button>
+                                <button class="btn btn-primary contact-btn" id="contact-btn" onclick="contactTutor()">
+                                    <i class="fas fa-comment"></i>
+                                    Liên hệ ngay
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Details -->
+            <section class="profile-details">
+                <div class="container">
+                    <div class="details-grid">
+                        <!-- Left Column -->
+                        <div class="left-column">
+                            <!-- About Section -->
+                            <div class="detail-card">
+                                <h3>
+                                    <i class="fas fa-user"></i>
+                                    Giới thiệu
+                                </h3>
+                                <div class="bio-content" id="bio-content">
+                                    <p>Thông tin giới thiệu sẽ được hiển thị ở đây...</p>
+                                </div>
+                            </div>
+
+                            <!-- Subjects Section -->
+                            <div class="detail-card">
+                                <h3>
+                                    <i class="fas fa-book"></i>
+                                    Môn học và cấp độ
+                                </h3>
+                                <div class="subjects-list" id="subjects-list">
+                                    <!-- Subjects will be populated here -->
+                                </div>
+                            </div>
+
+                            <!-- Education Section -->
+                            <div class="detail-card">
+                                <h3>
+                                    <i class="fas fa-graduation-cap"></i>
+                                    Học vấn
+                                </h3>
+                                <div class="education-list" id="education-list">
+                                    <!-- Education will be populated here -->
+                                </div>
+                            </div>
+
+                            <!-- Teaching Methods -->
+                            <div class="detail-card">
+                                <h3>
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                    Phương pháp giảng dạy
+                                </h3>
+                                <div class="teaching-methods" id="teaching-methods">
+                                    <!-- Teaching methods will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="right-column">
+                            <!-- Quick Info -->
+                            <div class="detail-card">
+                                <h3>
+                                    <i class="fas fa-info-circle"></i>
+                                    Thông tin nhanh
+                                </h3>
+                                <div class="quick-info">
+                                    <div class="info-item">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>Địa điểm:</span>
+                                        <strong id="location">Chưa cập nhật</strong>
+                                    </div>
+                                    <div class="info-item">
+                                        <i class="fas fa-venus-mars"></i>
+                                        <span>Giới tính:</span>
+                                        <strong id="gender">Chưa cập nhật</strong>
+                                    </div>
+                                    <div class="info-item">
+                                        <i class="fas fa-clock"></i>
+                                        <span>Kinh nghiệm:</span>
+                                        <strong id="experience">0 năm</strong>
+                                    </div>
+                                    <div class="info-item">
+                                        <i class="fas fa-calendar"></i>
+                                        <span>Tham gia:</span>
+                                        <strong id="join-date">Chưa cập nhật</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Availability -->
+                            <div class="detail-card">
+                                <h3>
+                                    <i class="fas fa-calendar-alt"></i>
+                                    Lịch dạy
+                                </h3>
+                                <div class="availability-grid" id="availability-grid">
+                                    <!-- Availability will be populated here -->
+                                </div>
+                            </div>
+
+                            <!-- Reviews Summary -->
+                            <div class="detail-card">
+                                <h3>
+                                    <i class="fas fa-star"></i>
+                                    Đánh giá
+                                </h3>
+                                <div class="reviews-summary" id="reviews-summary">
+                                    <!-- Reviews summary will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reviews Section -->
+            <section class="reviews-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>
+                            <i class="fas fa-comments"></i>
+                            Đánh giá từ học sinh
+                        </h2>
+                        <div class="reviews-filter">
+                            <select id="reviews-filter">
+                                <option value="all">Tất cả đánh giá</option>
+                                <option value="5">5 sao</option>
+                                <option value="4">4 sao</option>
+                                <option value="3">3 sao</option>
+                                <option value="2">2 sao</option>
+                                <option value="1">1 sao</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="reviews-list" id="reviews-list">
+                        <!-- Reviews will be populated here -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Error State -->
+        <div class="error-state" id="error-state" style="display: none;">
+            <div class="error-content">
+                <div class="error-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h3>Không tìm thấy gia sư</h3>
+                <p>Gia sư bạn đang tìm kiếm không tồn tại hoặc đã bị xóa.</p>
+                <div class="error-actions">
+                    <a href="find-tutors.html" class="btn btn-primary">
+                        <i class="fas fa-search"></i>
+                        Tìm gia sư khác
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>TutorMis</span>
+                    </div>
+                    <p>Kết nối học sinh với gia sư chất lượng cao. Học tập hiệu quả, tiến bộ vượt bậc.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Dành cho học sinh</h4>
+                    <ul>
+                        <li><a href="find-tutors.html">Tìm gia sư</a></li>
+                        <li><a href="subjects.html">Môn học</a></li>
+                        <li><a href="how-it-works.html">Cách thức hoạt động</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Dành cho gia sư</h4>
+                    <ul>
+                        <li><a href="become-tutor.html">Trở thành gia sư</a></li>
+                        <li><a href="tutor-guide.html">Hướng dẫn</a></li>
+                        <li><a href="earnings.html">Thu nhập</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Hỗ trợ</h4>
+                    <ul>
+                        <li><a href="help.html">Trung tâm trợ giúp</a></li>
+                        <li><a href="contact.html">Liên hệ</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 TutorMis. Tất cả quyền được bảo lưu.</p>
+                <div class="footer-links">
+                    <a href="terms.html">Điều khoản</a>
+                    <a href="privacy.html">Bảo mật</a>
+                    <a href="cookies.html">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/ui.js"></script>
+    <script src="../assets/js/navbar.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/tutor-profile.js"></script>
+</body>
+</html>

@@ -144,21 +144,27 @@
                             <a href="find-tutors.html" class="nav-link">Tìm gia sư</a>
                         </li>
                         <li class="nav-item">
-                            <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                            <a href="become-tutor.html" class="nav-link">Trở thành gia sư</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="about.html" class="nav-link">Về chúng tôi</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="contact.html" class="nav-link">Liên hệ</a>
                         </li>
                     </ul>
                 </div>
                 
                 <div class="nav-buttons">
-                    <div class="auth-buttons hidden" id="auth-buttons">
+                    <div class="auth-buttons" id="auth-buttons">
                         <a href="login.html" class="btn btn-outline">Đăng nhập</a>
                         <a href="register.html" class="btn btn-primary">Đăng ký</a>
                     </div>
                     
-                    <div class="user-menu" id="user-menu">
+                    <div class="user-menu hidden" id="user-menu">
                         <div class="dropdown">
                             <button class="dropdown-toggle" id="user-dropdown">
-                                <img src="../assets/images/default-avatar.svg" alt="Avatar" class="user-avatar" id="user-avatar">
+                                <img src="../assets/images/default-avatar.png" alt="Avatar" class="user-avatar" id="user-avatar">
                                 <span class="user-name" id="user-name">User</span>
                                 <i class="fas fa-chevron-down"></i>
                             </button>
@@ -169,6 +175,9 @@
                                 <a href="dashboard.html" class="dropdown-item">
                                     <i class="fas fa-tachometer-alt"></i> Dashboard
                                 </a>
+                                <a href="bookings.html" class="dropdown-item">
+                                    <i class="fas fa-calendar"></i> Lịch học
+                                </a>
                                 <div class="dropdown-divider"></div>
                                 <a href="#" class="dropdown-item" id="logout-btn">
                                     <i class="fas fa-sign-out-alt"></i> Đăng xuất
@@ -176,6 +185,12 @@
                             </div>
                         </div>
                     </div>
+                    
+                    <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
                 </div>
             </div>
         </nav>
@@ -292,14 +307,23 @@
     <script src="../assets/js/api.js"></script>
     <script src="../assets/js/auth.js"></script>
     <script src="../assets/js/ui.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/navbar.js"></script>
     <script>
         // Dashboard page functionality
         class DashboardPage {
             constructor() {
+                this.navbarManager = new NavbarManager();
                 this.init();
             }
 
             async init() {
+                // Initialize navbar
+                this.navbarManager.init();
+                
+                // Set Dashboard as active in navbar (since this is not implemented in navbar.js)
+                this.setActiveNavItem();
+                
                 // Check authentication
                 if (!Auth.getIsAuthenticated()) {
                     window.location.href = 'login.html';
@@ -310,6 +334,7 @@
                 Auth.addAuthListener((authData) => {
                     if (authData.isAuthenticated) {
                         this.updateUserInfo(authData.user);
+                        this.navbarManager.updateUserDisplay(authData.user);
                     } else {
                         window.location.href = 'login.html';
                     }
@@ -319,10 +344,21 @@
                 const user = Auth.getCurrentUser();
                 if (user) {
                     this.updateUserInfo(user);
+                    this.navbarManager.updateUserDisplay(user);
                 }
 
                 // Load dashboard data
                 await this.loadDashboardData();
+            }
+
+            setActiveNavItem() {
+                // Remove active class from all nav links
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                
+                // Since Dashboard is not in the main nav menu, we don't need to set any as active
+                // The user will see they're on Dashboard from the page content
             }
 
             updateUserInfo(user) {
@@ -369,6 +405,5 @@
             new DashboardPage();
         });
     </script>
-    <script src="../assets/js/main.js"></script>
 </body>
 </html>

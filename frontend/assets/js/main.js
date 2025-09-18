@@ -44,8 +44,10 @@ class TutorMisApp {
   setupEventListeners() {
     // Logout button
     document.addEventListener('click', (e) => {
+      console.log('Click event:', e.target.id, e.target.className); // Debug log
       if (e.target.id === 'logout-btn') {
         e.preventDefault();
+        console.log('Logout button clicked!'); // Debug log
         this.handleLogout();
       }
     });
@@ -291,11 +293,11 @@ class TutorMisApp {
   }
 
   // Handle logout
+  // Handle logout
   async handleLogout() {
-    const confirmed = await UI.showConfirmDialog('Bạn có chắc chắn muốn đăng xuất?');
-    if (confirmed) {
-      await Auth.logout();
-    }
+    console.log('HandleLogout called!'); // Debug log
+    // Directly logout without confirmation dialog for better UX
+    await Auth.logout();
   }
 
   // Handle search

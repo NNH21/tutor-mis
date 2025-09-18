@@ -108,12 +108,46 @@ const userSchema = new mongoose.Schema({
     type: Boolean,
     default: false
   },
+  isVerified: {
+    type: Boolean,
+    default: false
+  },
   
   // Verification
   emailVerificationToken: String,
   emailVerificationExpire: Date,
   passwordResetToken: String,
   passwordResetExpire: Date,
+  
+  // User Preferences and Favorites
+  favorites: [{
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Tutor'
+  }],
+  notifications: {
+    email: {
+      type: Boolean,
+      default: true
+    },
+    sms: {
+      type: Boolean,
+      default: false
+    },
+    push: {
+      type: Boolean,
+      default: true
+    }
+  },
+  
+  // Activity tracking
+  isOnline: {
+    type: Boolean,
+    default: false
+  },
+  lastActive: {
+    type: Date,
+    default: Date.now
+  },
   
   // Timestamps
   lastLogin: Date,
@@ -194,6 +228,40 @@ userSchema.methods.getResetPasswordToken = function() {
   this.passwordResetExpire = Date.now() + 10 * 60 * 1000; // 10 minutes
   
   return resetToken;
+};
+
+// Instance method to check if user has specific role
+userSchema.methods.hasRole = function(role) {
+  return this.role === role;
+};
+
+// Instance method to check if user has any of the specified roles
+userSchema.methods.hasAnyRole = function(roles) {
+  return roles.includes(this.role);
+};
+
+// Instance method to check if user is admin
+userSchema.methods.isAdmin = function() {
+  return this.role === 'admin';
+};
+
+// Instance method to check if user is tutor
+userSchema.methods.isTutor = function() {
+  return this.role === 'tutor';
+};
+
+// Instance method to check if user is student or parent
+userSchema.methods.isStudent = function() {
+  return this.role === 'student';
+};
+
+userSchema.methods.isParent = function() {
+  return this.role === 'parent';
+};
+
+// Instance method to check if user can manage other users
+userSchema.methods.canManageUsers = function() {
+  return this.role === 'admin';
 };
 
 // Static method to find user by credentials

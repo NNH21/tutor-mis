@@ -188,6 +188,7 @@ const CONFIG = {
     REGISTER: '/pages/register.html',
     PROFILE: '/pages/profile.html',
     DASHBOARD: '/pages/dashboard.html',
+    ADMIN: '/pages/admin.html',
     FIND_TUTORS: '/pages/find-tutors.html',
     TUTOR_DETAIL: '/pages/tutor-detail.html',
     BECOME_TUTOR: '/pages/become-tutor.html',

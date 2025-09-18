@@ -393,8 +393,12 @@ class AuthService {
       return;
     }
     
-    // Default redirect to dashboard
-    window.location.href = '../pages/dashboard.html';
+    // Role-based redirect
+    if (this.hasRole('admin')) {
+      window.location.href = '../pages/admin.html';
+    } else {
+      window.location.href = '../pages/dashboard.html';
+    }
   }
 }
 
